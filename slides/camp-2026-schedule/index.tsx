@@ -334,18 +334,10 @@ const Cover: Page = () => (
             gap: 4,
           }}
         >
-          <div
-            style={{
-              fontSize: 28,
-              fontWeight: 900,
-              color: "#f69876",
-              borderBottom: "4px solid #f69876",
-              fontFamily: font,
-            }}
-          >
+          <CampText variant="role" background="#f69876">
             EVENT 01
-          </div>
-          <CampText variant="body">Test</CampText>
+          </CampText>
+          <CampText variant="body">主題演講與開幕</CampText>
         </div>
         <div
           style={{
@@ -355,17 +347,9 @@ const Cover: Page = () => (
             gap: 4,
           }}
         >
-          <div
-            style={{
-              fontSize: 28,
-              fontWeight: 900,
-              color: "#f69876",
-              borderBottom: "4px solid #f69876",
-              fontFamily: font,
-            }}
-          >
+          <CampText variant="role" background="#f69876">
             EVENT 02
-          </div>
+          </CampText>
           <CampText variant="body">基礎課程與實作</CampText>
         </div>
         <div
@@ -376,17 +360,9 @@ const Cover: Page = () => (
             gap: 4,
           }}
         >
-          <div
-            style={{
-              fontSize: 28,
-              fontWeight: 900,
-              color: "#f69876",
-              borderBottom: "4px solid #f69876",
-              fontFamily: font,
-            }}
-          >
+          <CampText variant="role" background="#f69876">
             EVENT 03
-          </div>
+          </CampText>
           <CampText variant="body">社群桌遊與交流</CampText>
         </div>
         <div
@@ -397,17 +373,9 @@ const Cover: Page = () => (
             gap: 4,
           }}
         >
-          <div
-            style={{
-              fontSize: 28,
-              fontWeight: 900,
-              color: "#f69876",
-              borderBottom: "4px solid #f69876",
-              fontFamily: font,
-            }}
-          >
+          <CampText variant="role" background="#f69876">
             EVENT 04
-          </div>
+          </CampText>
           <CampText variant="body">閃電講與閉幕式</CampText>
         </div>
       </div>
