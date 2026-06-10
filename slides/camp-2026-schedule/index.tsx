@@ -435,10 +435,8 @@ const DaySchedule = ({
 );
 
 const PageHeader = ({
-  range,
   title,
 }: {
-  range: string;
   title: string;
 }) => (
   <header
@@ -450,17 +448,6 @@ const PageHeader = ({
     }}
   >
     <HighlightText>{title}</HighlightText>
-    <div
-      style={{
-        paddingBottom: 4,
-        fontSize: 25,
-        fontWeight: 900,
-        letterSpacing: "0.08em",
-        color: muted,
-      }}
-    >
-      SITCON CAMP 2026 · {range}
-    </div>
   </header>
 );
 
@@ -535,7 +522,7 @@ const Event5Title: Page = () => (
 
 const DaysOneTwo: Page = () => (
   <ScheduleLayout>
-    <PageHeader title="活動日程" range="DAY 1–2" />
+    <PageHeader title="活動日程" />
     <div style={{ display: "flex", flexDirection: "column", gap: 64 }}>
       <DaySchedule day="DAY 1" title="主線課程先導日" accent={scheduleSoftBlue}>
         <Event time="09:00" name="開幕" category="啟程" width={170} />
@@ -561,7 +548,7 @@ const DaysOneTwo: Page = () => (
 
 const DaysThreeFour: Page = () => (
   <ScheduleLayout>
-    <PageHeader title="活動日程" range="DAY 3–4" />
+    <PageHeader title="活動日程" />
     <div style={{ display: "flex", flexDirection: "column", gap: 64 }}>
       <DaySchedule day="DAY 3" title="人工智慧主題日" accent={scheduleOrange}>
         <Event time="09:00–12:00" name="人工智慧主線" category="主線課程" width={350} />
@@ -587,7 +574,7 @@ const DaysThreeFour: Page = () => (
 
 const DayFive: Page = () => (
   <ScheduleLayout>
-    <PageHeader title="活動日程" range="DAY 5" />
+    <PageHeader title="活動日程" />
     <div style={{ marginTop: 110 }}>
       <DaySchedule day="DAY 5" title="資訊交流探索日" accent={scheduleDarkGreen}>
         <Event time="10:00" name="開源理念分享" category="其他" width={240} />
