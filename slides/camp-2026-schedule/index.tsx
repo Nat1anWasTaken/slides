@@ -25,7 +25,6 @@ const font =
   '"LINE Seed TW", "LINE Seed Sans TC", "Noto Sans TC", Arial, sans-serif';
 
 // Theme-specific colors outside the DesignSystem shape
-const muted = "#777777";
 const blue = "#60a6d5";
 const orange = "#f69876";
 
@@ -81,7 +80,7 @@ const ThemeFonts = () => (
 );
 
 // CampText implementation from sitcon-camp-2026 theme
-type CampTextVariant = "title" | "section" | "label" | "body" | "name" | "role";
+type CampTextVariant = "title" | "section" | "label" | "body" | "role";
 
 const textVariants: Record<
   CampTextVariant,
@@ -114,28 +113,21 @@ const textVariants: Record<
     fontSize: 42,
     fontWeight: 800,
     lineHeight: 1,
-    background: "#60a6d5",
+    background: blue,
   },
   body: {
     tag: "p",
     fontSize: "var(--osd-size-body)",
     fontWeight: 800,
     lineHeight: 1.55,
-    background: "#60a6d5",
-  },
-  name: {
-    tag: "div",
-    fontSize: 45,
-    fontWeight: 800,
-    lineHeight: 1,
-    background: "var(--osd-accent)",
+    background: blue,
   },
   role: {
     tag: "div",
     fontSize: 42,
     fontWeight: 800,
     lineHeight: 1,
-    background: "#60a6d5",
+    background: blue,
   },
 };
 
@@ -213,24 +205,6 @@ const SlideLayout = ({ children }: { children: ReactNode }) => {
   );
 };
 
-// Reusable list components
-const BulletList = ({ children }: { children: ReactNode }) => (
-  <div
-    style={{ display: "flex", flexDirection: "column", gap: 32, marginTop: 64 }}
-  >
-    {children}
-  </div>
-);
-
-const BulletItem = ({ children }: { children: ReactNode }) => (
-  <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
-    <div
-      style={{ width: 16, height: 16, background: "#60a6d5", flexShrink: 0 }}
-    />
-    <CampText variant="body">{children}</CampText>
-  </div>
-);
-
 // Reusable event layout templates
 const EventTitlePage = ({
   eventNum,
@@ -253,42 +227,16 @@ const EventTitlePage = ({
       }}
     >
       <div style={{ marginBottom: 32 }}>
-        <CampText variant="label" background="#60a6d5">
+        <CampText variant="label" background={blue}>
           {eventNum}
         </CampText>
       </div>
       <CampText variant="title">{title}</CampText>
       <div style={{ marginTop: 48 }}>
-        <CampText variant="role" background="#f69876">
+        <CampText variant="role" background={orange}>
           {time}
         </CampText>
       </div>
-    </div>
-  </SlideLayout>
-);
-
-const EventDetailPage = ({
-  title,
-  children,
-}: {
-  title: string;
-  children: ReactNode;
-}) => (
-  <SlideLayout>
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        paddingLeft: 104,
-        paddingRight: 104,
-        paddingTop: 112,
-        height: "100%",
-      }}
-    >
-      <div style={{ marginBottom: 64 }}>
-        <CampText variant="section">{title}</CampText>
-      </div>
-      {children}
     </div>
   </SlideLayout>
 );
@@ -311,11 +259,11 @@ const Cover: Page = () => (
     >
       <div>
         <div style={{ marginBottom: 24 }}>
-          <CampText variant="label" background="#60a6d5">
+          <CampText variant="label" background={blue}>
             SITCON CAMP 2026
           </CampText>
         </div>
-        <CampText variant="title">活動日程總覽</CampText>
+        <CampText variant="title">活動組活動日程 Overview</CampText>
       </div>
 
       <div
@@ -326,58 +274,27 @@ const Cover: Page = () => (
           columnGap: 80,
         }}
       >
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "flex-start",
-            gap: 4,
-          }}
-        >
-          <CampText variant="role" background="#f69876">
-            EVENT 01
-          </CampText>
-          <CampText variant="body">主題演講與開幕</CampText>
-        </div>
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "flex-start",
-            gap: 4,
-          }}
-        >
-          <CampText variant="role" background="#f69876">
-            EVENT 02
-          </CampText>
-          <CampText variant="body">基礎課程與實作</CampText>
-        </div>
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "flex-start",
-            gap: 4,
-          }}
-        >
-          <CampText variant="role" background="#f69876">
-            EVENT 03
-          </CampText>
-          <CampText variant="body">社群桌遊與交流</CampText>
-        </div>
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "flex-start",
-            gap: 4,
-          }}
-        >
-          <CampText variant="role" background="#f69876">
-            EVENT 04
-          </CampText>
-          <CampText variant="body">閃電講與閉幕式</CampText>
-        </div>
+        {[
+          ["營期間活動", "主題演講與開幕"],
+          ["偶數系列", "基礎課程與實作"],
+          ["with Each", "社群桌遊與交流"],
+          ["EVENT 04", "閃電講與閉幕式"],
+        ].map(([label, description]) => (
+          <div
+            key={label}
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              alignItems: "flex-start",
+              gap: 4,
+            }}
+          >
+            <CampText variant="role" background={orange}>
+              {label}
+            </CampText>
+            <CampText variant="body">{description}</CampText>
+          </div>
+        ))}
       </div>
     </div>
   </SlideLayout>
@@ -385,78 +302,54 @@ const Cover: Page = () => (
 
 const Event1Title: Page = () => (
   <EventTitlePage
-    eventNum="EVENT 01"
+    eventNum="營期間活動"
     title="主題演講與開幕"
     time="Day 1 / 09:30 - 11:30"
   />
 );
 
 const Event1Detail: Page = () => (
-  <EventDetailPage title="開幕與主題演講">
-    <BulletList>
-      <BulletItem>歡迎各位學員來到 SITCON Camp 2026</BulletItem>
-      <BulletItem>介紹營隊日程規劃與各項注意事項</BulletItem>
-      <BulletItem>主題演講：由資深講者分享開源精神與職涯</BulletItem>
-      <BulletItem>開源社群與學生協作的無限可能</BulletItem>
-    </BulletList>
-  </EventDetailPage>
+  <SlideLayout>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        paddingLeft: 104,
+        paddingRight: 104,
+        paddingTop: 112,
+        height: "100%",
+      }}
+    >
+      <div style={{ marginBottom: 64 }}>
+        <CampText variant="section">開幕與主題演講</CampText>
+      </div>
+      <div style={{ display: "flex", flexDirection: "column", gap: 32 }}>
+        {[
+          "歡迎各位學員來到 SITCON Camp 2026",
+          "介紹營隊日程規劃與各項注意事項",
+          "主題演講：由資深講者分享開源精神與職涯",
+          "開源社群與學生協作的無限可能",
+        ].map((item) => (
+          <div key={item} style={{ display: "flex", alignItems: "center", gap: 24 }}>
+            <div style={{ width: 16, height: 16, background: blue, flexShrink: 0 }} />
+            <CampText variant="body">{item}</CampText>
+          </div>
+        ))}
+      </div>
+    </div>
+  </SlideLayout>
 );
 
 const Event2Title: Page = () => (
+  <EventTitlePage eventNum="營期間活動" title="點數系統" time="with Each" />
+);
+
+const Event5Title: Page = () => (
   <EventTitlePage
-    eventNum="EVENT 02"
-    title="基礎課程與實作"
-    time="Day 1 - Day 3 / 全天課程"
+    eventNum="營期間活動"
+    title="爐邊夜談"
+    time="with Harry"
   />
-);
-
-const Event2Detail: Page = () => (
-  <EventDetailPage title="核心課程與動手實作">
-    <BulletList>
-      <BulletItem>從零開始的 Git 與 GitHub 版本控制</BulletItem>
-      <BulletItem>網頁前端開發基礎：HTML、CSS 與 JS</BulletItem>
-      <BulletItem>實作工作坊：打造你的第一個個人網站</BulletItem>
-      <BulletItem>助教群全程手把手輔導與解惑</BulletItem>
-    </BulletList>
-  </EventDetailPage>
-);
-
-const Event3Title: Page = () => (
-  <EventTitlePage
-    eventNum="EVENT 03"
-    title="社群桌遊與交流"
-    time="Day 2 / 19:00 - 21:30"
-  />
-);
-
-const Event3Detail: Page = () => (
-  <EventDetailPage title="桌遊之夜與交流活動">
-    <BulletList>
-      <BulletItem>破冰遊戲：快速認識身旁的夥伴與隊友</BulletItem>
-      <BulletItem>社群桌遊派對：在輕鬆氛圍中交流技術</BulletItem>
-      <BulletItem>閃電小聚：自由分享有興趣的小專案</BulletItem>
-      <BulletItem>與現場講師、助教進行零距離對談</BulletItem>
-    </BulletList>
-  </EventDetailPage>
-);
-
-const Event4Title: Page = () => (
-  <EventTitlePage
-    eventNum="EVENT 04"
-    title="閃電講與閉幕式"
-    time="Day 4 / 14:00 - 16:30"
-  />
-);
-
-const Event4Detail: Page = () => (
-  <EventDetailPage title="閃電講與精彩閉幕">
-    <BulletList>
-      <BulletItem>學員成果發表：各組專案 Demo 秀</BulletItem>
-      <BulletItem>閃電講挑戰：三分鐘限時自由主題短講</BulletItem>
-      <BulletItem>頒獎典禮：表揚優秀專案與傑出學員</BulletItem>
-      <BulletItem>閉幕合影留念與下一次年會相約</BulletItem>
-    </BulletList>
-  </EventDetailPage>
 );
 
 export const meta: SlideMeta = {
@@ -470,9 +363,5 @@ export default [
   Event1Title,
   Event1Detail,
   Event2Title,
-  Event2Detail,
-  Event3Title,
-  Event3Detail,
-  Event4Title,
-  Event4Detail,
+  Event5Title,
 ] satisfies Page[];
