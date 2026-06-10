@@ -1,0 +1,101 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Configure Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Build static site
+        env:
+          PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
+        run: |
+          node --input-type=module <<'EOF'
+          import { copyFile } from 'node:fs/promises';
+          import { createViteConfig } from '@open-slide/core/vite';
+          import { build, mergeConfig } from 'vite';
+
+          const basePath = process.env.PAGES_BASE_PATH || '/';
+          const base = basePath.endsWith('/') ? basePath : `${basePath}/`;
+          const config = await createViteConfig({
+            userCwd: process.cwd(),
+            mode: 'build',
+          });
+
+          const pagesConfig = mergeConfig(config, {
+            base,
+            plugins: [{
+              name: 'open-slide:github-pages-basename',
+              enforce: 'pre',
+              transform(code, id) {
+                if (!id.endsWith('/@open-slide/core/src/app/app.tsx')) {
+                  return null;
+                }
+
+                const transformed = code.replace(
+                  '<BrowserRouter>',
+                  '<BrowserRouter basename={import.meta.env.BASE_URL}>',
+                );
+
+                if (transformed === code) {
+                  throw new Error('Could not configure the open-slide router basename');
+                }
+
+                return transformed;
+              },
+            }],
+          });
+
+          await build(pagesConfig);
+          await copyFile('dist/index.html', 'dist/404.html');
+          EOF
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
