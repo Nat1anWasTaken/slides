@@ -1,8 +1,6 @@
 import type { DesignSystem, Page, SlideMeta } from "@open-slide/core";
 import type { ReactNode } from "react";
 
-// ─── Panel-tweakable design tokens ────────────────────────────────────────────
-// Edit live from the Design panel; consumed via `var(--osd-*)` in inline styles.
 export const design: DesignSystem = {
   palette: {
     bg: "#f9f5ef",
@@ -21,14 +19,19 @@ export const design: DesignSystem = {
   radius: 0,
 };
 
+const blue = "#60a6d5";
+const orange = "#f69876";
+const scheduleBlue = "#2464ea";
+const scheduleSoftBlue = "#60a7d5";
+const scheduleOrange = "#f69977";
+const scheduleDarkGreen = "#2d4219";
+const scheduleLavender =
+  "color-mix(in srgb, #24272e 86%, #2464ea)";
+const white = "#ffffff";
+const muted = "#777777";
 const font =
   '"LINE Seed TW", "LINE Seed Sans TC", "Noto Sans TC", Arial, sans-serif';
 
-// Theme-specific colors outside the DesignSystem shape
-const blue = "#60a6d5";
-const orange = "#f69876";
-
-// Register web fonts from assets
 const lineSeedThin = new URL(
   "@assets/fonts/sitcon-camp-2026/LINESeedTW_OTF_Th.woff2",
   import.meta.url,
@@ -79,7 +82,6 @@ const ThemeFonts = () => (
   `}</style>
 );
 
-// CampText implementation from sitcon-camp-2026 theme
 type CampTextVariant = "title" | "section" | "label" | "body" | "role";
 
 const textVariants: Record<
@@ -184,28 +186,24 @@ const CampText = ({
   );
 };
 
-// Reusable slide wrapper layout
-const SlideLayout = ({ children }: { children: ReactNode }) => {
-  return (
-    <div
-      style={{
-        width: "100%",
-        height: "100%",
-        position: "relative",
-        background: "var(--osd-bg)",
-        color: "var(--osd-text)",
-        fontFamily: "var(--osd-font-body)",
-        overflow: "hidden",
-        boxSizing: "border-box",
-      }}
-    >
-      <ThemeFonts />
-      {children}
-    </div>
-  );
-};
+const SlideLayout = ({ children }: { children: ReactNode }) => (
+  <div
+    style={{
+      width: "100%",
+      height: "100%",
+      position: "relative",
+      background: "var(--osd-bg)",
+      color: "var(--osd-text)",
+      fontFamily: "var(--osd-font-body)",
+      overflow: "hidden",
+      boxSizing: "border-box",
+    }}
+  >
+    <ThemeFonts />
+    {children}
+  </div>
+);
 
-// Reusable event layout templates
 const EventTitlePage = ({
   eventNum,
   title,
@@ -241,7 +239,230 @@ const EventTitlePage = ({
   </SlideLayout>
 );
 
-// ─── Slide Pages ─────────────────────────────────────────────────────────────
+const ScheduleLayout = ({ children }: { children: ReactNode }) => (
+  <div
+    style={{
+      width: "100%",
+      height: "100%",
+      position: "relative",
+      boxSizing: "border-box",
+      overflow: "hidden",
+      background: "var(--osd-bg)",
+      color: "#24272e",
+      fontFamily: font,
+      padding: "58px 104px 52px",
+    }}
+  >
+    <ThemeFonts />
+    {children}
+  </div>
+);
+
+const HighlightText = ({
+  children,
+  color = "var(--osd-accent)",
+  size = 74,
+}: {
+  children: ReactNode;
+  color?: string;
+  size?: number;
+}) => (
+  <div style={{ position: "relative", width: "fit-content", fontSize: size }}>
+    <div
+      aria-hidden="true"
+      style={{
+        position: "absolute",
+        left: "0.18em",
+        right: "-0.38em",
+        bottom: "0.08em",
+        height: "0.68em",
+        background: color,
+      }}
+    />
+    <div
+      style={{
+        position: "relative",
+        fontSize: "inherit",
+        fontWeight: 900,
+        lineHeight: 1,
+        letterSpacing: "-0.025em",
+      }}
+    >
+      {children}
+    </div>
+  </div>
+);
+
+type EventCategory = "啟程" | "主線課程" | "活動" | "生活" | "其他" | "總結";
+
+const categoryColors: Record<EventCategory, string> = {
+  啟程: "var(--osd-accent)",
+  主線課程: scheduleBlue,
+  活動: scheduleOrange,
+  生活: "color-mix(in srgb, #60a7d5 70%, white)",
+  其他: scheduleLavender,
+  總結: scheduleDarkGreen,
+};
+
+const Event = ({
+  time,
+  name,
+  category,
+  width,
+}: {
+  time: string;
+  name: string;
+  category: EventCategory;
+  width?: number;
+}) => (
+  <div
+    style={{
+      width: "100%",
+      gridColumn: width && width >= 500 ? "span 2" : "span 1",
+      minWidth: 0,
+      height: 132,
+      position: "relative",
+      background: white,
+      padding: "20px 22px 16px",
+      boxSizing: "border-box",
+      boxShadow: `9px 9px 0 ${categoryColors[category]}`,
+    }}
+  >
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        gap: 10,
+        marginBottom: 12,
+      }}
+    >
+      <span
+        style={{
+          fontSize: 24,
+          fontWeight: 900,
+          lineHeight: 1,
+          color: muted,
+          whiteSpace: "nowrap",
+        }}
+      >
+        {time}
+      </span>
+      <span
+        style={{
+          padding: "6px 10px",
+          background: categoryColors[category],
+          color:
+            category === "主線課程" || category === "其他" || category === "總結"
+              ? white
+              : "#24272e",
+          fontSize: 19,
+          fontWeight: 900,
+          lineHeight: 1,
+          whiteSpace: "nowrap",
+        }}
+      >
+        {category}
+      </span>
+    </div>
+    <div
+      style={{
+        fontSize: 32,
+        fontWeight: 900,
+        lineHeight: 1.14,
+        whiteSpace: "nowrap",
+      }}
+    >
+      {name}
+    </div>
+  </div>
+);
+
+const DaySchedule = ({
+  day,
+  title,
+  accent,
+  children,
+}: {
+  day: string;
+  title: string;
+  accent: string;
+  children: ReactNode;
+}) => (
+  <section>
+    <div style={{ display: "flex", alignItems: "baseline", gap: 28 }}>
+      <h2
+        style={{
+          margin: 0,
+          color: "#24272e",
+          fontSize: 54,
+          fontWeight: 900,
+          lineHeight: 1,
+          letterSpacing: "-0.025em",
+        }}
+      >
+        {title}
+      </h2>
+      <div
+        style={{
+          color: accent,
+          fontSize: 29,
+          fontWeight: 900,
+          letterSpacing: "0.08em",
+        }}
+      >
+        {day}
+      </div>
+    </div>
+    <div
+      style={{
+        height: 14,
+        marginTop: 20,
+        marginBottom: 22,
+        background: accent,
+      }}
+    />
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
+        gap: 24,
+      }}
+    >
+      {children}
+    </div>
+  </section>
+);
+
+const PageHeader = ({
+  range,
+  title,
+}: {
+  range: string;
+  title: string;
+}) => (
+  <header
+    style={{
+      display: "flex",
+      alignItems: "flex-end",
+      justifyContent: "space-between",
+      marginBottom: 32,
+    }}
+  >
+    <HighlightText>{title}</HighlightText>
+    <div
+      style={{
+        paddingBottom: 4,
+        fontSize: 25,
+        fontWeight: 900,
+        letterSpacing: "0.08em",
+        color: muted,
+      }}
+    >
+      SITCON CAMP 2026 · {range}
+    </div>
+  </header>
+);
 
 const Cover: Page = () => (
   <SlideLayout>
@@ -300,46 +521,6 @@ const Cover: Page = () => (
   </SlideLayout>
 );
 
-const Event1Title: Page = () => (
-  <EventTitlePage
-    eventNum="營期間活動"
-    title="主題演講與開幕"
-    time="Day 1 / 09:30 - 11:30"
-  />
-);
-
-const Event1Detail: Page = () => (
-  <SlideLayout>
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        paddingLeft: 104,
-        paddingRight: 104,
-        paddingTop: 112,
-        height: "100%",
-      }}
-    >
-      <div style={{ marginBottom: 64 }}>
-        <CampText variant="section">開幕與主題演講</CampText>
-      </div>
-      <div style={{ display: "flex", flexDirection: "column", gap: 32 }}>
-        {[
-          "歡迎各位學員來到 SITCON Camp 2026",
-          "介紹營隊日程規劃與各項注意事項",
-          "主題演講：由資深講者分享開源精神與職涯",
-          "開源社群與學生協作的無限可能",
-        ].map((item) => (
-          <div key={item} style={{ display: "flex", alignItems: "center", gap: 24 }}>
-            <div style={{ width: 16, height: 16, background: blue, flexShrink: 0 }} />
-            <CampText variant="body">{item}</CampText>
-          </div>
-        ))}
-      </div>
-    </div>
-  </SlideLayout>
-);
-
 const Event2Title: Page = () => (
   <EventTitlePage eventNum="營期間活動" title="點數系統" time="with Each" />
 );
@@ -352,6 +533,93 @@ const Event5Title: Page = () => (
   />
 );
 
+const DaysOneTwo: Page = () => (
+  <ScheduleLayout>
+    <PageHeader title="活動日程" range="DAY 1–2" />
+    <div style={{ display: "flex", flexDirection: "column", gap: 64 }}>
+      <DaySchedule day="DAY 1" title="主線課程先導日" accent={scheduleSoftBlue}>
+        <Event time="09:00" name="開幕" category="啟程" width={170} />
+        <Event time="10:00–12:00" name="先導課程" category="啟程" width={224} />
+        <Event time="12:00" name="午餐" category="生活" width={160} />
+        <Event time="13:00–15:00" name="廣度課程" category="其他" width={224} />
+        <Event time="15:00–18:00" name="闖關活動" category="活動" width={224} />
+        <Event time="18:00" name="晚餐" category="生活" width={160} />
+        <Event time="19:00–21:00" name="Agent 戰鬥" category="活動" width={224} />
+        <Event time="21:00" name="爐邊夜談" category="活動" width={190} />
+      </DaySchedule>
+      <DaySchedule day="DAY 2" title="軟體工程主題日" accent="var(--osd-accent)">
+        <Event time="09:00–12:00" name="軟工主線課程" category="主線課程" width={350} />
+        <Event time="12:00" name="午餐" category="生活" width={170} />
+        <Event time="13:00–19:00" name="軟工主線課程" category="主線課程" width={610} />
+        <Event time="19:00" name="晚餐" category="生活" width={170} />
+        <Event time="20:00" name="AI 寫程式交流" category="主線課程" width={250} />
+        <Event time="21:00" name="爐邊夜談" category="活動" width={190} />
+      </DaySchedule>
+    </div>
+  </ScheduleLayout>
+);
+
+const DaysThreeFour: Page = () => (
+  <ScheduleLayout>
+    <PageHeader title="活動日程" range="DAY 3–4" />
+    <div style={{ display: "flex", flexDirection: "column", gap: 64 }}>
+      <DaySchedule day="DAY 3" title="人工智慧主題日" accent={scheduleOrange}>
+        <Event time="09:00–12:00" name="人工智慧主線" category="主線課程" width={350} />
+        <Event time="12:00" name="午餐" category="生活" width={170} />
+        <Event time="13:00–16:00" name="人工智慧主線" category="主線課程" width={350} />
+        <Event time="16:00–18:00" name="破解位元城" category="活動" width={250} />
+        <Event time="18:00" name="晚餐" category="生活" width={170} />
+        <Event time="19:00–21:00" name="人工智慧主線" category="主線課程" width={250} />
+        <Event time="21:00" name="爐邊夜談" category="活動" width={190} />
+      </DaySchedule>
+      <DaySchedule day="DAY 4" title="資訊安全主題日" accent={scheduleBlue}>
+        <Event time="09:00–12:00" name="資安主線課程" category="主線課程" width={350} />
+        <Event time="12:00" name="午餐" category="生活" width={170} />
+        <Event time="13:00–16:00" name="資安主線課程" category="主線課程" width={350} />
+        <Event time="16:00–19:00" name="實境解謎" category="活動" width={350} />
+        <Event time="19:00" name="晚餐" category="生活" width={170} />
+        <Event time="20:00" name="資安主線課程" category="主線課程" width={220} />
+        <Event time="21:00" name="爐邊夜談" category="活動" width={190} />
+      </DaySchedule>
+    </div>
+  </ScheduleLayout>
+);
+
+const DayFive: Page = () => (
+  <ScheduleLayout>
+    <PageHeader title="活動日程" range="DAY 5" />
+    <div style={{ marginTop: 110 }}>
+      <DaySchedule day="DAY 5" title="資訊交流探索日" accent={scheduleDarkGreen}>
+        <Event time="10:00" name="開源理念分享" category="其他" width={240} />
+        <Event time="11:00–13:00" name="社群博覽會" category="活動" width={300} />
+        <Event time="13:00–15:00" name="視界咖啡館" category="活動" width={300} />
+        <Event time="15:00–17:00" name="閉幕" category="總結" width={280} />
+        <Event time="17:00" name="賦歸" category="總結" width={230} />
+      </DaySchedule>
+    </div>
+    <div
+      style={{
+        position: "absolute",
+        left: 104,
+        right: 104,
+        bottom: 94,
+        display: "flex",
+        alignItems: "flex-end",
+        justifyContent: "space-between",
+      }}
+    >
+      <div
+        style={{
+          width: 340,
+          height: 18,
+          background: "var(--osd-accent)",
+          boxShadow: `150px -32px 0 ${scheduleOrange}, 54px 34px 0 ${scheduleSoftBlue}`,
+        }}
+      />
+    </div>
+  </ScheduleLayout>
+);
+
 export const meta: SlideMeta = {
   title: "SITCON Camp 2026 活動日程",
   theme: "sitcon-camp-2026",
@@ -360,8 +628,9 @@ export const meta: SlideMeta = {
 
 export default [
   Cover,
-  Event1Title,
-  Event1Detail,
+  DaysOneTwo,
+  DaysThreeFour,
+  DayFive,
   Event2Title,
   Event5Title,
 ] satisfies Page[];
