@@ -69,8 +69,8 @@ const ThemeFonts = () => (
   - Cover title: 132 px for Latin.
   - Section heading: 76–92 px for Chinese.
   - Page heading: 64–76 px.
-  - Body text: 34–40 px.
-  - Name / label: 27–32 px.
+  - Body text: 34–60 px.
+  - Name / label / role: 42–45 px.
   - Caption: 22–25 px.
 
 ## Layout
@@ -80,7 +80,7 @@ const ThemeFonts = () => (
 - Content padding: 104 px from the left and right; 96–112 px from the top.
 - Alignment: sparse, left-aligned, and deliberately asymmetric.
 - Cover alignment: center the combined title and subtitle group horizontally and vertically on the canvas.
-- All visible text uses the scoped `CampText` component. Its background is part of the component box, so text and highlight never drift apart.
+- All visible text uses the scoped `CampText` component. Its background is inset from the left, extends past the right, and is anchored to the bottom in font-relative units, so every highlight adapts to the rendered text size.
 - Use one `CampText` per visual line. Never place `<br />` inside it; separate lines need separate background blocks.
 - Blue bars are used as horizontal structure for schedules, lists, and subtitle highlights. Keep them square-cornered.
 - Use large empty areas. Do not fill the canvas with cards or decoration.
@@ -107,20 +107,14 @@ const textVariants: Record<
     lineHeight: number;
     letterSpacing?: string;
     background: string;
-    block: {
-      left: number;
-      right: number;
-      bottom: number;
-      height: number;
-    };
   }
 > = {
-  title: { tag: 'h1', fontSize: 132, fontWeight: 900, lineHeight: 1, letterSpacing: '-0.035em', background: '#b0d34b', block: { left: -18, right: -28, bottom: 8, height: 54 } },
-  section: { tag: 'h2', fontSize: 76, fontWeight: 800, lineHeight: 1, background: '#b0d34b', block: { left: 10, right: -18, bottom: 2, height: 38 } },
-  label: { tag: 'div', fontSize: 42, fontWeight: 800, lineHeight: 1, background: '#60a6d5', block: { left: 12, right: -18, bottom: -2, height: 34 } },
-  body: { tag: 'p', fontSize: 38, fontWeight: 800, lineHeight: 1.55, background: '#60a6d5', block: { left: -10, right: -24, bottom: 5, height: 34 } },
-  name: { tag: 'div', fontSize: 45, fontWeight: 800, lineHeight: 1, background: '#b0d34b', block: { left: 8, right: -14, bottom: 0, height: 25 } },
-  role: { tag: 'div', fontSize: 31, fontWeight: 800, lineHeight: 1, background: '#60a6d5', block: { left: 8, right: -14, bottom: -1, height: 22 } },
+  title: { tag: 'h1', fontSize: 132, fontWeight: 900, lineHeight: 1, letterSpacing: '-0.035em', background: '#b0d34b' },
+  section: { tag: 'h2', fontSize: 76, fontWeight: 800, lineHeight: 1, background: '#b0d34b' },
+  label: { tag: 'div', fontSize: 42, fontWeight: 800, lineHeight: 1, background: '#60a6d5' },
+  body: { tag: 'p', fontSize: 56, fontWeight: 800, lineHeight: 1.55, background: '#60a6d5' },
+  name: { tag: 'div', fontSize: 45, fontWeight: 800, lineHeight: 1, background: '#b0d34b' },
+  role: { tag: 'div', fontSize: 42, fontWeight: 800, lineHeight: 1, background: '#60a6d5' },
 };
 
 const CampText = ({
@@ -136,15 +130,22 @@ const CampText = ({
   const Tag = preset.tag;
 
   return (
-    <div style={{ position: 'relative', width: 'fit-content', maxWidth: '100%' }}>
+    <div
+      style={{
+        position: 'relative',
+        width: 'fit-content',
+        maxWidth: '100%',
+        fontSize: preset.fontSize,
+      }}
+    >
       <div
         aria-hidden="true"
         style={{
           position: 'absolute',
-          left: preset.block.left,
-          right: preset.block.right,
-          bottom: preset.block.bottom,
-          height: preset.block.height,
+          left: '0.18em',
+          right: '-0.4em',
+          bottom: '0.08em',
+          height: '0.7em',
           background: background ?? preset.background,
         }}
       />
@@ -157,7 +158,7 @@ const CampText = ({
           margin: 0,
           color: '#24272d',
           fontFamily: font,
-          fontSize: preset.fontSize,
+          fontSize: 'inherit',
           fontWeight: preset.fontWeight,
           lineHeight: preset.lineHeight,
           letterSpacing: preset.letterSpacing,

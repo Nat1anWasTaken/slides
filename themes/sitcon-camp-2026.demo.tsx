@@ -57,7 +57,7 @@ export const design: DesignSystem = {
       '"LINE Seed TW", "LINE Seed Sans TC", "Noto Sans TC", Arial, sans-serif',
     body: '"LINE Seed TW", "LINE Seed Sans TC", "Noto Sans TC", Arial, sans-serif',
   },
-  typeScale: { hero: 132, body: 36 },
+  typeScale: { hero: 132, body: 56 },
   radius: 0,
 };
 
@@ -75,12 +75,6 @@ const textVariants: Record<
     lineHeight: number;
     letterSpacing?: string;
     background: string;
-    block: {
-      left: number;
-      right: number;
-      bottom: number;
-      height: number;
-    };
   }
 > = {
   title: {
@@ -90,7 +84,6 @@ const textVariants: Record<
     lineHeight: 1,
     letterSpacing: "-0.035em",
     background: "#b0d34b",
-    block: { left: -18, right: -28, bottom: 8, height: 54 },
   },
   section: {
     tag: "h2",
@@ -98,7 +91,6 @@ const textVariants: Record<
     fontWeight: 800,
     lineHeight: 1,
     background: "#b0d34b",
-    block: { left: 10, right: -18, bottom: 2, height: 38 },
   },
   label: {
     tag: "div",
@@ -106,15 +98,13 @@ const textVariants: Record<
     fontWeight: 800,
     lineHeight: 1,
     background: "#60a6d5",
-    block: { left: 12, right: -18, bottom: -2, height: 34 },
   },
   body: {
     tag: "p",
-    fontSize: 38,
+    fontSize: 56,
     fontWeight: 800,
     lineHeight: 1.55,
     background: "#60a6d5",
-    block: { left: -10, right: -24, bottom: 5, height: 34 },
   },
   name: {
     tag: "div",
@@ -122,15 +112,13 @@ const textVariants: Record<
     fontWeight: 800,
     lineHeight: 1,
     background: "#b0d34b",
-    block: { left: 8, right: -14, bottom: 0, height: 25 },
   },
   role: {
     tag: "div",
-    fontSize: 31,
+    fontSize: 42,
     fontWeight: 800,
     lineHeight: 1,
     background: "#60a6d5",
-    block: { left: 8, right: -14, bottom: -1, height: 22 },
   },
 };
 
@@ -148,16 +136,21 @@ const CampText = ({
 
   return (
     <div
-      style={{ position: "relative", width: "fit-content", maxWidth: "100%" }}
+      style={{
+        position: "relative",
+        width: "fit-content",
+        maxWidth: "100%",
+        fontSize: preset.fontSize,
+      }}
     >
       <div
         aria-hidden="true"
         style={{
           position: "absolute",
-          left: preset.block.left,
-          right: preset.block.right,
-          bottom: preset.block.bottom,
-          height: preset.block.height,
+          left: "0.18em",
+          right: "-0.4em",
+          bottom: "0.08em",
+          height: "0.7em",
           background: background ?? preset.background,
         }}
       />
@@ -170,7 +163,7 @@ const CampText = ({
           margin: 0,
           color: "#24272d",
           fontFamily: font,
-          fontSize: preset.fontSize,
+          fontSize: "inherit",
           fontWeight: preset.fontWeight,
           lineHeight: preset.lineHeight,
           letterSpacing: preset.letterSpacing,
