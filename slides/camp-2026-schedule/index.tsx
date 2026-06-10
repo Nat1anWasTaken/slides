@@ -25,8 +25,7 @@ const scheduleBlue = "#2464ea";
 const scheduleSoftBlue = "#60a7d5";
 const scheduleOrange = "#f69977";
 const scheduleDarkGreen = "#2d4219";
-const scheduleLavender =
-  "color-mix(in srgb, #24272e 86%, #2464ea)";
+const scheduleLavender = "color-mix(in srgb, #24272e 86%, #2464ea)";
 const white = "#ffffff";
 const muted = "#777777";
 const font =
@@ -353,7 +352,9 @@ const Event = ({
           padding: "6px 10px",
           background: categoryColors[category],
           color:
-            category === "主線課程" || category === "其他" || category === "總結"
+            category === "主線課程" ||
+            category === "其他" ||
+            category === "總結"
               ? white
               : "#24272e",
           fontSize: 19,
@@ -434,11 +435,7 @@ const DaySchedule = ({
   </section>
 );
 
-const PageHeader = ({
-  title,
-}: {
-  title: string;
-}) => (
+const PageHeader = ({ title }: { title: string }) => (
   <header
     style={{
       display: "flex",
@@ -471,30 +468,28 @@ const Cover: Page = () => (
             SITCON CAMP 2026
           </CampText>
         </div>
-        <CampText variant="title">活動組活動日程 Overview</CampText>
+        <CampText variant="title">課活組活動日程 Overview</CampText>
       </div>
 
       <div
         style={{
-          display: "grid",
-          gridTemplateColumns: "1fr 1fr",
-          rowGap: 48,
-          columnGap: 80,
+          display: "flex",
+          flexDirection: "column",
+          gap: 36,
         }}
       >
         {[
-          ["營期間活動", "主題演講與開幕"],
-          ["偶數系列", "基礎課程與實作"],
-          ["with Each", "社群桌遊與交流"],
-          ["EVENT 04", "閃電講與閉幕式"],
-        ].map(([label, description]) => (
+          ["日程 Overview", "活動日程介紹"],
+          ["營期間活動", "點數系統 with Each"],
+          ["營期間活動", "爐邊夜談 with Harry"],
+        ].map(([label, description], index) => (
           <div
-            key={label}
+            key={index}
             style={{
               display: "flex",
               flexDirection: "column",
               alignItems: "flex-start",
-              gap: 4,
+              gap: 8,
             }}
           >
             <CampText variant="role" background={orange}>
@@ -513,11 +508,7 @@ const Event2Title: Page = () => (
 );
 
 const Event5Title: Page = () => (
-  <EventTitlePage
-    eventNum="營期間活動"
-    title="爐邊夜談"
-    time="with Harry"
-  />
+  <EventTitlePage eventNum="營期間活動" title="爐邊夜談" time="with Harry" />
 );
 
 const DaysOneTwo: Page = () => (
@@ -531,15 +522,39 @@ const DaysOneTwo: Page = () => (
         <Event time="13:00–15:00" name="廣度課程" category="其他" width={224} />
         <Event time="15:00–18:00" name="闖關活動" category="活動" width={224} />
         <Event time="18:00" name="晚餐" category="生活" width={160} />
-        <Event time="19:00–21:00" name="Agent 戰鬥" category="活動" width={224} />
+        <Event
+          time="19:00–21:00"
+          name="Agent 戰鬥"
+          category="活動"
+          width={224}
+        />
         <Event time="21:00" name="爐邊夜談" category="活動" width={190} />
       </DaySchedule>
-      <DaySchedule day="DAY 2" title="軟體工程主題日" accent="var(--osd-accent)">
-        <Event time="09:00–12:00" name="軟工主線課程" category="主線課程" width={350} />
+      <DaySchedule
+        day="DAY 2"
+        title="軟體工程主題日"
+        accent="var(--osd-accent)"
+      >
+        <Event
+          time="09:00–12:00"
+          name="軟工主線課程"
+          category="主線課程"
+          width={350}
+        />
         <Event time="12:00" name="午餐" category="生活" width={170} />
-        <Event time="13:00–19:00" name="軟工主線課程" category="主線課程" width={610} />
+        <Event
+          time="13:00–19:00"
+          name="軟工主線課程"
+          category="主線課程"
+          width={610}
+        />
         <Event time="19:00" name="晚餐" category="生活" width={170} />
-        <Event time="20:00" name="AI 寫程式交流" category="主線課程" width={250} />
+        <Event
+          time="20:00"
+          name="AI 寫程式交流"
+          category="主線課程"
+          width={250}
+        />
         <Event time="21:00" name="爐邊夜談" category="活動" width={190} />
       </DaySchedule>
     </div>
@@ -551,21 +566,56 @@ const DaysThreeFour: Page = () => (
     <PageHeader title="活動日程" />
     <div style={{ display: "flex", flexDirection: "column", gap: 64 }}>
       <DaySchedule day="DAY 3" title="人工智慧主題日" accent={scheduleOrange}>
-        <Event time="09:00–12:00" name="人工智慧主線" category="主線課程" width={350} />
+        <Event
+          time="09:00–12:00"
+          name="人工智慧主線"
+          category="主線課程"
+          width={350}
+        />
         <Event time="12:00" name="午餐" category="生活" width={170} />
-        <Event time="13:00–16:00" name="人工智慧主線" category="主線課程" width={350} />
-        <Event time="16:00–18:00" name="破解位元城" category="活動" width={250} />
+        <Event
+          time="13:00–16:00"
+          name="人工智慧主線"
+          category="主線課程"
+          width={350}
+        />
+        <Event
+          time="16:00–18:00"
+          name="破解位元城"
+          category="活動"
+          width={250}
+        />
         <Event time="18:00" name="晚餐" category="生活" width={170} />
-        <Event time="19:00–21:00" name="人工智慧主線" category="主線課程" width={250} />
+        <Event
+          time="19:00–21:00"
+          name="人工智慧主線"
+          category="主線課程"
+          width={250}
+        />
         <Event time="21:00" name="爐邊夜談" category="活動" width={190} />
       </DaySchedule>
       <DaySchedule day="DAY 4" title="資訊安全主題日" accent={scheduleBlue}>
-        <Event time="09:00–12:00" name="資安主線課程" category="主線課程" width={350} />
+        <Event
+          time="09:00–12:00"
+          name="資安主線課程"
+          category="主線課程"
+          width={350}
+        />
         <Event time="12:00" name="午餐" category="生活" width={170} />
-        <Event time="13:00–16:00" name="資安主線課程" category="主線課程" width={350} />
+        <Event
+          time="13:00–16:00"
+          name="資安主線課程"
+          category="主線課程"
+          width={350}
+        />
         <Event time="16:00–19:00" name="實境解謎" category="活動" width={350} />
         <Event time="19:00" name="晚餐" category="生活" width={170} />
-        <Event time="20:00" name="資安主線課程" category="主線課程" width={220} />
+        <Event
+          time="20:00"
+          name="資安主線課程"
+          category="主線課程"
+          width={220}
+        />
         <Event time="21:00" name="爐邊夜談" category="活動" width={190} />
       </DaySchedule>
     </div>
@@ -576,10 +626,24 @@ const DayFive: Page = () => (
   <ScheduleLayout>
     <PageHeader title="活動日程" />
     <div style={{ marginTop: 110 }}>
-      <DaySchedule day="DAY 5" title="資訊交流探索日" accent={scheduleDarkGreen}>
+      <DaySchedule
+        day="DAY 5"
+        title="資訊交流探索日"
+        accent={scheduleDarkGreen}
+      >
         <Event time="10:00" name="開源理念分享" category="其他" width={240} />
-        <Event time="11:00–13:00" name="社群博覽會" category="活動" width={300} />
-        <Event time="13:00–15:00" name="視界咖啡館" category="活動" width={300} />
+        <Event
+          time="11:00–13:00"
+          name="社群博覽會"
+          category="活動"
+          width={300}
+        />
+        <Event
+          time="13:00–15:00"
+          name="視界咖啡館"
+          category="活動"
+          width={300}
+        />
         <Event time="15:00–17:00" name="閉幕" category="總結" width={280} />
         <Event time="17:00" name="賦歸" category="總結" width={230} />
       </DaySchedule>
