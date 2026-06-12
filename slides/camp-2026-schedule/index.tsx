@@ -8,8 +8,39 @@ export const notes: (string | undefined)[] = [
   undefined,
   undefined,
   "講爐邊夜談等等 Harry 會帶",
-];
+  undefined,
+  `這個活動安排在第三天下午，學員會成為位元城的維護小隊，追查一個「越觀察越會消失」的海森堡 Bug。
 
+活動目的有兩個：第一，讓學員在整天課程之間動起來；第二，用遊戲體驗溝通、同步與除錯的不確定性。隊輔不需要講懂技術細節，重點是幫學員入戲、理解任務，並讓每個人都參與。
+
+開始前請用約 5 分鐘說明背景：位元城每一萬筆交易就有一筆金額歸零，Debugger 一開，Bug 又因執行時序改變而消失。學員的任務是完成三站，找到並修補漏洞。
+
+三站輪轉：
+第一站 EC330，五人一起握住綁在一起的彩色筆完成幾何圖形。線條中斷就重來，三次後往下一關。隊輔注意不要讓一兩個人包辦指揮。
+第二站 EC345，解「找不同」後，要趁關主沒注意時把答案放到桌上；被發現或答案錯誤就重來。每題限時五分鐘。
+第三站 EC324，用 UV 燈找出正確密碼，再用第一站的彩色筆改寫資料。密碼紙看完要放回，不能藏別組線索，只能帶走 Bug 紙條。
+
+隊輔全程負責帶隊移動、控時、確認規則與照顧參與狀況。成功或失敗都要帶回「合作與觀察會改變結果」的故事，不要只把它講成競速。
+
+時間需要再確認：排程是 16:00–18:00，共 120 分鐘；企劃文件標示遊戲 90 分鐘，三關各 25 分鐘加開場約 5 分鐘。多出的時間應確認是否用於集合、移動、結算與緩衝。`,
+  undefined,
+  undefined,
+  `這一段是第五天早上的開源理念分享，時間大約是一小時。它不是程式實作、不是分組競賽，也不是要考學員懂不懂授權條款；形式上是一場全體一起聽的短講，接在後面的社群博覽會之前。
+
+講者會用故事和實際經驗回答幾個問題：資訊社群為什麼願意公開分享？一群沒有上下關係的人怎麼合作？初學者可以去哪裡找資源？如果喜歡一個專案，除了寫程式之外，還能怎麼參與？重點是讓學員知道，開源不只是把原始碼放上網，而是一種願意讓知識被理解、被修改，也願意和別人一起把事情做好的協作方式。
+
+隊輔在開始前要先把小隊帶到指定座位、清點人數，提醒學員這一小時會替接下來的社群博覽會建立背景。可以先請大家記住一個自己聽不懂的詞，或一個想問社群的問題。
+
+短講進行時，隊輔和小隊坐在一起、維持聆聽狀況。遇到 GitHub、貢獻、授權、issue、社群治理等陌生詞，不需要立刻打斷講者或自己上課；先簡短記下來，等問答或轉場時再用白話補充。隊輔不是技術講師，最重要的是讓完全沒有接觸過開源的學員敢問問題，不因為聽不懂術語就放棄。
+
+短講結束後，請用幾分鐘和小隊確認兩件事：第一，每個人說出一個剛理解的觀念；第二，選一個等等逛社群博覽會時想追問的問題。接著帶隊進入博覽會，把抽象的「開源與社群」連到真實的人、專案和參與方式。
+
+不要把開源簡化成「免費軟體」，也不要暗示只有會寫程式的人才能貢獻。文件、翻譯、設計、測試、回報問題、活動籌辦與友善回應新人，都是常見的參與方式。`,
+  undefined,
+  undefined,
+  undefined,
+  undefined,
+];
 
 export const design: DesignSystem = {
   palette: {
@@ -400,7 +431,6 @@ const Event = ({
       border: `2px solid ${categoryColors[category]}`,
     }}
   >
-    {/* @slide-comment id="c-4f8d4c08" ts="2026-06-12T11:29:04.789Z" text="eyJub3RlIjoiYWxzbyBjcmVhdGUgYSBldmVudCBleHBsYWluaW5nIHBhZ2UgZm9yIHRoaXMsIHlvdSBjYW4gc2VlIGh0dHBzOi8vZG9jcy5nb29nbGUuY29tL2RvY3VtZW50L2QvMVQ4Um5BT0hwdGV2di1zMDJ1VTlQUkFQVlhBbFJ2QlRKQlJoWVM5WG8yQ1UvZWRpdD90YWI9dC5iZjVwcWV2enQxMXUgZm9yIHRoZSBkZXRhaWxzIn0" */}
     <div
       style={{
         fontSize: 22,
@@ -732,6 +762,35 @@ const DayThreeAndFour: Page = () => (
   />
 );
 
+const BitCityLegendBrief: Page = () => (
+  <EventDetailPage
+    category="活動"
+    title="破解位元城的都市傳說"
+    day="DAY 3"
+    time="16:00–18:00"
+    bullets={[
+      "小隊分流，不同小隊在不同時間玩不同關卡",
+      "第一關：五人協作控制彩色筆完成圖形",
+      "第二關：找不同，避開關主送出答案",
+      "第三關：用紫外線燈線索找密碼、改寫資料",
+      "隊輔負責帶入劇情、帶隊輪轉、控時與規則提醒",
+    ]}
+  />
+);
+
+const SecurityPuzzleBrief: Page = () => (
+  <EventDetailPage
+    category="活動"
+    title="實境解謎"
+    day="DAY 4"
+    time="16:00–19:00"
+    bullets={[
+      "類闖關活動，會是資安課程的延伸",
+      "小隊分流，不同小隊在不同時間玩不同關卡",
+    ]}
+  />
+);
+
 const DayFive: Page = () => (
   <TwoDayPage
     dayA="DAY 5"
@@ -749,6 +808,36 @@ const DayFive: Page = () => (
   />
 );
 
+const OpenSourcePhilosophyBrief: Page = () => (
+  <EventDetailPage
+    category="其他"
+    title="開源理念分享"
+    day="DAY 5"
+    time="10:00–11:00"
+    bullets={[
+      "全體一起聽約一小時短講，不是實作課或分組競賽",
+      "用故事認識資訊社群文化，以及成員如何分享與協作",
+      "介紹找學習資源、參與社群與貢獻專案的入門方式",
+    ]}
+  />
+);
+
+const CommunityExpoAndWorldCafeBrief: Page = () => (
+  <EventDetailPage
+    category="活動"
+    title="社群博覽會 × 視界咖啡館"
+    day="DAY 5"
+    time="11:00–15:00"
+    bullets={[
+      "全體小隊會分成兩邊，同時參加不同活動",
+      "咖啡館有兩位講者，各自在一間小房間與小隊聊天",
+      "另一邊留在社群博覽會，自由逛攤、交流與用餐",
+      "小隊依安排進其中一間；一段時間後與博覽會小隊交換",
+      "隊輔全程跟隊：準備問題、掌握時間、清點並帶隊換場",
+    ]}
+  />
+);
+
 const PrepCourseTitle: Page = () => (
   <EventDetailPage
     category="啟程"
@@ -756,7 +845,8 @@ const PrepCourseTitle: Page = () => (
     day="DAY 1"
     time="10:00–12:00"
     bullets={[
-      "電腦教室環境測試",
+      "2 小時在電腦教室",
+      "測試環境",
       "登入常用帳號、簡介 Codex 等課程工具的使用方法",
     ]}
   />
@@ -768,7 +858,11 @@ const BroadCourseTitle: Page = () => (
     title="廣度課程"
     day="DAY 1"
     time="13:00–15:00"
-    bullets={["與往年廣度課程相同", "預計邀請的是展佑，會分享 HPC 相關的趣事"]}
+    bullets={[
+      "2 小時在主教室聽課",
+      "與往年廣度課程相同",
+      "預計邀請的是展佑，會分享 HPC 相關的趣事",
+    ]}
   />
 );
 
@@ -779,6 +873,7 @@ const WebSystemIntroTitle: Page = () => (
     day="DAY 1"
     time="19:00–21:00"
     bullets={[
+      "2 小時在電腦教室",
       "為資安課程鋪路",
       "拆解瀏覽器、伺服器與資料庫互動",
       "剖析前端請求與後端處理流程",
@@ -810,7 +905,11 @@ export default [
   WebSystemIntroTitle,
   DayOneAndTwoCopy,
   DayThreeAndFour,
+  BitCityLegendBrief,
+  SecurityPuzzleBrief,
   DayFive,
+  OpenSourcePhilosophyBrief,
+  CommunityExpoAndWorldCafeBrief,
   Event2Title,
   Event5Title,
 ] satisfies Page[];
