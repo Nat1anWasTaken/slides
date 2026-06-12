@@ -582,51 +582,18 @@ const Cover: Page = () => (
       style={{
         display: "flex",
         flexDirection: "column",
-        justifyContent: "space-between",
+        justifyContent: "center",
         paddingLeft: 104,
         paddingRight: 104,
-        paddingTop: 112,
-        paddingBottom: 112,
         height: "100%",
       }}
     >
-      <div>
-        <div style={{ marginBottom: 24 }}>
-          <CampText variant="label" background={blue}>
-            SITCON CAMP 2026
-          </CampText>
-        </div>
-        <CampText variant="title">課活組活動日程 Overview</CampText>
+      <div style={{ marginBottom: 24 }}>
+        <CampText variant="label" background={blue}>
+          SITCON CAMP 2026
+        </CampText>
       </div>
-
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          gap: 36,
-        }}
-      >
-        {[
-          ["日程 Overview", "活動日程介紹"],
-          ["營期間活動", "點數系統 with Each"],
-          ["營期間活動", "爐邊夜談 with Harry"],
-        ].map(([label, description], index) => (
-          <div
-            key={index}
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "flex-start",
-              gap: 8,
-            }}
-          >
-            <CampText variant="role" background={orange}>
-              {label}
-            </CampText>
-            <CampText variant="body">{description}</CampText>
-          </div>
-        ))}
-      </div>
+      <CampText variant="title">課活組活動日程 Overview</CampText>
     </div>
   </SlideLayout>
 );
