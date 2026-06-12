@@ -1,7 +1,8 @@
 import type { DesignSystem, Page, SlideMeta } from "@open-slide/core";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 
 export const notes: (string | undefined)[] = [
+  undefined,
   undefined,
   undefined,
   undefined,
@@ -212,6 +213,61 @@ const SlideLayout = ({ children }: { children: ReactNode }) => (
   </div>
 );
 
+const getCardStyle = (accentColor: string, isBig = false) => ({
+  background: white,
+  boxSizing: "border-box" as const,
+  border: `${isBig ? 4 : 2}px solid ${accentColor}`,
+  boxShadow: `${isBig ? 8 : 6}px ${isBig ? 8 : 6}px 0 ${accentColor}`,
+});
+
+const DayOverviewBlock = ({
+  day,
+  subtitle,
+  background,
+  color = white,
+  style,
+}: {
+  day: string;
+  subtitle: string;
+  background: string;
+  color?: string;
+  style?: CSSProperties;
+}) => (
+  <div
+    style={{
+      minHeight: 260,
+      padding: "34px 38px 40px",
+      color: "var(--osd-text)",
+      display: "flex",
+      flexDirection: "column",
+      justifyContent: "space-between",
+      ...getCardStyle(background, true),
+      ...style,
+    }}
+  >
+    <div
+      style={{
+        fontSize: 72,
+        fontWeight: 900,
+        lineHeight: 1,
+        letterSpacing: "0.04em",
+      }}
+    >
+      {day}
+    </div>
+    <div
+      style={{
+        fontSize: 60,
+        fontWeight: 900,
+        lineHeight: 1.16,
+        letterSpacing: "-0.025em",
+      }}
+    >
+      {subtitle}
+    </div>
+  </div>
+);
+
 const EventTitlePage = ({
   category,
   title,
@@ -390,13 +446,10 @@ const Event = ({
       width: "100%",
       height: 80,
       position: "relative",
-      background: white,
       display: "flex",
       alignItems: "center",
       padding: "0 28px",
-      boxSizing: "border-box",
-      boxShadow: `6px 6px 0 ${categoryColors[category]}`,
-      border: `2px solid ${categoryColors[category]}`,
+      ...getCardStyle(categoryColors[category]),
     }}
   >
     <div
@@ -598,40 +651,68 @@ const Cover: Page = () => (
   </SlideLayout>
 );
 
-const DayOneAndTwo: Page = () => (
-  <TwoDayPage
-    dayA="DAY 1"
-    titleA="主線課程先導日"
-    accentA={scheduleSoftBlue}
-    childrenA={
-      <>
-        <Event time="09:00" name="開幕" category="啟程" />
-        <Event time="10:00–12:00" name="先導課程" category="啟程" />
-        <Event time="12:00" name="午餐" category="生活" />
-        <Event time="13:00–15:00" name="廣度課程" category="其他" />
-        <Event time="15:00–18:00" name="闖關活動" category="活動" />
-        <Event time="18:00" name="晚餐" category="生活" />
-        <Event time="19:00–21:00" name="Web 系統入門" category="啟程" />
-        <Event time="21:00" name="爐邊夜談" category="活動" />
-      </>
-    }
-    dayB="DAY 2"
-    titleB="軟體工程主題日"
-    accentB="var(--osd-accent)"
-    childrenB={
-      <>
-        <Event time="09:00–12:00" name="軟工主線課程" category="主線課程" />
-        <Event time="12:00" name="午餐" category="生活" />
-        <Event time="13:00–19:00" name="軟工主線課程" category="主線課程" />
-        <Event time="19:00" name="晚餐" category="生活" />
-        <Event time="20:00" name="AI 寫程式經驗交流" category="主線課程" />
-        <Event time="21:00" name="爐邊夜談" category="活動" />
-      </>
-    }
-  />
+const FiveDayOverview: Page = () => (
+  <SlideLayout>
+    <div
+      style={{
+        height: "100%",
+        padding: "92px 104px",
+        display: "flex",
+        flexDirection: "column",
+        gap: 48,
+        boxSizing: "border-box",
+      }}
+    >
+      <CampText variant="section">五日總覽</CampText>
+
+      <div
+        style={{
+          flex: 1,
+          display: "grid",
+          gridTemplateColumns: "repeat(6, 1fr)",
+          gridTemplateRows: "repeat(2, 1fr)",
+          gap: 20,
+        }}
+      >
+        <DayOverviewBlock
+          day="DAY 1"
+          subtitle="主線課程先導日"
+          background={scheduleSoftBlue}
+          color="#24272e"
+          style={{ gridColumn: "span 2" }}
+        />
+        <DayOverviewBlock
+          day="DAY 2"
+          subtitle="軟體工程主題日"
+          background="var(--osd-accent)"
+          color="#24272e"
+          style={{ gridColumn: "span 2" }}
+        />
+        <DayOverviewBlock
+          day="DAY 3"
+          subtitle="人工智慧主題日"
+          background={scheduleOrange}
+          color="#24272e"
+          style={{ gridColumn: "span 2" }}
+        />
+        <DayOverviewBlock
+          day="DAY 4"
+          subtitle="資訊安全主題日"
+          background={scheduleBlue}
+          style={{ gridColumn: "span 3" }}
+        />
+        <DayOverviewBlock
+          day="DAY 5"
+          subtitle="資訊交流探索日"
+          background={scheduleDarkGreen}
+          style={{ gridColumn: "span 3" }}
+        />
+      </div>
+    </div>
+  </SlideLayout>
 );
 
-const DayOneAndTwoCopy: Page = () => (
+const DayOneAndTwo: Page = () => (
   <TwoDayPage
     dayA="DAY 1"
     titleA="主線課程先導日"
@@ -834,11 +915,12 @@ export const meta: SlideMeta = {
 
 export default [
   Cover,
+  FiveDayOverview,
   DayOneAndTwo,
   PrepCourseTitle,
   BroadCourseTitle,
   WebSystemIntroTitle,
-  DayOneAndTwoCopy,
+  DayOneAndTwo,
   DayThreeAndFour,
   BitCityLegendBrief,
   SecurityPuzzleBrief,
