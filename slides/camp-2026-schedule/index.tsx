@@ -1,6 +1,16 @@
 import type { DesignSystem, Page, SlideMeta } from "@open-slide/core";
 import type { ReactNode } from "react";
 
+export const notes: (string | undefined)[] = [
+  undefined,
+  undefined,
+  undefined,
+  undefined,
+  undefined,
+  "講爐邊夜談等等 Harry 會帶",
+];
+
+
 export const design: DesignSystem = {
   palette: {
     bg: "#f9f5ef",
@@ -204,11 +214,11 @@ const SlideLayout = ({ children }: { children: ReactNode }) => (
 );
 
 const EventTitlePage = ({
-  eventNum,
+  category,
   title,
   time,
 }: {
-  eventNum: string;
+  category: EventCategory;
   title: string;
   time: string;
 }) => (
@@ -224,15 +234,92 @@ const EventTitlePage = ({
       }}
     >
       <div style={{ marginBottom: 32 }}>
-        <CampText variant="label" background={blue}>
-          {eventNum}
-        </CampText>
+        <CategoryBadge category={category} />
       </div>
       <CampText variant="title">{title}</CampText>
       <div style={{ marginTop: 48 }}>
         <CampText variant="role" background={orange}>
           {time}
         </CampText>
+      </div>
+    </div>
+  </SlideLayout>
+);
+
+const EventDetailPage = ({
+  category,
+  title,
+  bullets,
+  time,
+  day,
+}: {
+  category: EventCategory;
+  title: string;
+  bullets: string[];
+  time?: string;
+  day?: string;
+}) => (
+  <SlideLayout>
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        padding: "112px 104px",
+        height: "100%",
+        boxSizing: "border-box",
+      }}
+    >
+      <div
+        style={{
+          marginBottom: 24,
+          display: "flex",
+          alignItems: "center",
+          gap: 16,
+        }}
+      >
+        <CategoryBadge category={category} />
+        {time && (
+          <div
+            style={{
+              padding: "8px 22px",
+              border: `2px solid ${categoryColors[category]}`,
+              color: "#24272e",
+              fontSize: 24,
+              fontWeight: 900,
+              fontFamily: font,
+              whiteSpace: "nowrap",
+              boxSizing: "border-box",
+            }}
+          >
+            {day ? `${day} ｜ ${time}` : time}
+          </div>
+        )}
+      </div>
+      <CampText variant="section">{title}</CampText>
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: 28,
+          marginTop: 56,
+        }}
+      >
+        {bullets.map((bullet, index) => (
+          <div
+            key={index}
+            style={{ display: "flex", alignItems: "center", gap: 24 }}
+          >
+            <div
+              style={{
+                width: 16,
+                height: 16,
+                background: categoryColors[category],
+                flexShrink: 0,
+              }}
+            />
+            <CampText variant="body">{bullet}</CampText>
+          </div>
+        ))}
       </div>
     </div>
   </SlideLayout>
@@ -257,7 +344,6 @@ const ScheduleLayout = ({ children }: { children: ReactNode }) => (
   </div>
 );
 
-
 type EventCategory = "啟程" | "主線課程" | "活動" | "生活" | "其他" | "總結";
 
 const categoryColors: Record<EventCategory, string> = {
@@ -268,6 +354,27 @@ const categoryColors: Record<EventCategory, string> = {
   其他: scheduleLavender,
   總結: scheduleDarkGreen,
 };
+
+const CategoryBadge = ({ category }: { category: EventCategory }) => (
+  <div
+    style={{
+      display: "inline-block",
+      padding: "10px 24px",
+      background: categoryColors[category],
+      color:
+        category === "主線課程" || category === "其他" || category === "總結"
+          ? white
+          : "#24272e",
+      fontSize: 24,
+      fontWeight: 900,
+      borderRadius: 0,
+      whiteSpace: "nowrap",
+      fontFamily: font,
+    }}
+  >
+    {category}
+  </div>
+);
 
 const Event = ({
   time,
@@ -293,6 +400,7 @@ const Event = ({
       border: `2px solid ${categoryColors[category]}`,
     }}
   >
+    {/* @slide-comment id="c-4f8d4c08" ts="2026-06-12T11:29:04.789Z" text="eyJub3RlIjoiYWxzbyBjcmVhdGUgYSBldmVudCBleHBsYWluaW5nIHBhZ2UgZm9yIHRoaXMsIHlvdSBjYW4gc2VlIGh0dHBzOi8vZG9jcy5nb29nbGUuY29tL2RvY3VtZW50L2QvMVQ4Um5BT0hwdGV2di1zMDJ1VTlQUkFQVlhBbFJ2QlRKQlJoWVM5WG8yQ1UvZWRpdD90YWI9dC5iZjVwcWV2enQxMXUgZm9yIHRoZSBkZXRhaWxzIn0" */}
     <div
       style={{
         fontSize: 22,
@@ -330,9 +438,7 @@ const Event = ({
         padding: "6px 14px",
         background: categoryColors[category],
         color:
-          category === "主線課程" ||
-          category === "其他" ||
-          category === "總結"
+          category === "主線課程" || category === "其他" || category === "總結"
             ? white
             : "#24272e",
         fontSize: 16,
@@ -377,7 +483,9 @@ const TwoDayPage = ({
           }}
         >
           <div style={{ display: "flex", alignItems: "baseline", gap: 16 }}>
-            <CampText variant="label" background="var(--osd-accent)">活動日程表</CampText>
+            <CampText variant="label" background="var(--osd-accent)">
+              活動日程表
+            </CampText>
           </div>
         </div>
       </header>
@@ -386,11 +494,32 @@ const TwoDayPage = ({
       <div style={{ display: "flex", gap: 64, flex: 1, minHeight: 0 }}>
         {/* Column A (Day A) */}
         <div style={{ flex: 1, display: "flex", flexDirection: "column" }}>
-          <div style={{ display: "flex", alignItems: "baseline", gap: 16, marginBottom: 12 }}>
-            <span style={{ fontSize: 42, fontWeight: 900, color: "#24272e", fontFamily: font }}>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "baseline",
+              gap: 16,
+              marginBottom: 12,
+            }}
+          >
+            <span
+              style={{
+                fontSize: 42,
+                fontWeight: 900,
+                color: "#24272e",
+                fontFamily: font,
+              }}
+            >
               {dayA}
             </span>
-            <span style={{ fontSize: 30, fontWeight: 900, color: "#24272e", fontFamily: font }}>
+            <span
+              style={{
+                fontSize: 30,
+                fontWeight: 900,
+                color: "#24272e",
+                fontFamily: font,
+              }}
+            >
               {titleA}
             </span>
           </div>
@@ -404,16 +533,41 @@ const TwoDayPage = ({
         <div style={{ flex: 1, display: "flex", flexDirection: "column" }}>
           {dayB && (
             <>
-              <div style={{ display: "flex", alignItems: "baseline", gap: 16, marginBottom: 12 }}>
-                <span style={{ fontSize: 42, fontWeight: 900, color: "#24272e", fontFamily: font }}>
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "baseline",
+                  gap: 16,
+                  marginBottom: 12,
+                }}
+              >
+                <span
+                  style={{
+                    fontSize: 42,
+                    fontWeight: 900,
+                    color: "#24272e",
+                    fontFamily: font,
+                  }}
+                >
                   {dayB}
                 </span>
-                <span style={{ fontSize: 30, fontWeight: 900, color: "#24272e", fontFamily: font }}>
+                <span
+                  style={{
+                    fontSize: 30,
+                    fontWeight: 900,
+                    color: "#24272e",
+                    fontFamily: font,
+                  }}
+                >
                   {titleB}
                 </span>
               </div>
-              <div style={{ height: 6, background: accentB, marginBottom: 20 }} />
-              <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+              <div
+                style={{ height: 6, background: accentB, marginBottom: 20 }}
+              />
+              <div
+                style={{ display: "flex", flexDirection: "column", gap: 12 }}
+              >
                 {childrenB}
               </div>
             </>
@@ -492,7 +646,7 @@ const DayOneAndTwo: Page = () => (
         <Event time="13:00–15:00" name="廣度課程" category="其他" />
         <Event time="15:00–18:00" name="闖關活動" category="活動" />
         <Event time="18:00" name="晚餐" category="生活" />
-        <Event time="19:00–21:00" name="Agent 戰鬥" category="活動" />
+        <Event time="19:00–21:00" name="Web 系統入門" category="啟程" />
         <Event time="21:00" name="爐邊夜談" category="活動" />
       </>
     }
@@ -505,7 +659,40 @@ const DayOneAndTwo: Page = () => (
         <Event time="12:00" name="午餐" category="生活" />
         <Event time="13:00–19:00" name="軟工主線課程" category="主線課程" />
         <Event time="19:00" name="晚餐" category="生活" />
-        <Event time="20:00" name="AI 寫程式交流" category="主線課程" />
+        <Event time="20:00" name="AI 寫程式經驗交流" category="主線課程" />
+        <Event time="21:00" name="爐邊夜談" category="活動" />
+      </>
+    }
+  />
+);
+
+const DayOneAndTwoCopy: Page = () => (
+  <TwoDayPage
+    dayA="DAY 1"
+    titleA="主線課程先導日"
+    accentA={scheduleSoftBlue}
+    childrenA={
+      <>
+        <Event time="09:00" name="開幕" category="啟程" />
+        <Event time="10:00–12:00" name="先導課程" category="啟程" />
+        <Event time="12:00" name="午餐" category="生活" />
+        <Event time="13:00–15:00" name="廣度課程" category="其他" />
+        <Event time="15:00–18:00" name="闖關活動" category="活動" />
+        <Event time="18:00" name="晚餐" category="生活" />
+        <Event time="19:00–21:00" name="Web 系統入門" category="啟程" />
+        <Event time="21:00" name="爐邊夜談" category="活動" />
+      </>
+    }
+    dayB="DAY 2"
+    titleB="軟體工程主題日"
+    accentB="var(--osd-accent)"
+    childrenB={
+      <>
+        <Event time="09:00–12:00" name="軟工主線課程" category="主線課程" />
+        <Event time="12:00" name="午餐" category="生活" />
+        <Event time="13:00–19:00" name="軟工主線課程" category="主線課程" />
+        <Event time="19:00" name="晚餐" category="生活" />
+        <Event time="20:00" name="AI 寫程式經驗交流" category="主線課程" />
         <Event time="21:00" name="爐邊夜談" category="活動" />
       </>
     }
@@ -519,12 +706,12 @@ const DayThreeAndFour: Page = () => (
     accentA={scheduleOrange}
     childrenA={
       <>
-        <Event time="09:00–12:00" name="人工智慧主線" category="主線課程" />
+        <Event time="09:00–12:00" name="人工智慧主線課程" category="主線課程" />
         <Event time="12:00" name="午餐" category="生活" />
-        <Event time="13:00–16:00" name="人工智慧主線" category="主線課程" />
-        <Event time="16:00–18:00" name="破解位元城" category="活動" />
+        <Event time="13:00–16:00" name="人工智慧主線課程" category="主線課程" />
+        <Event time="16:00–18:00" name="破解位元城的都市傳說" category="活動" />
         <Event time="18:00" name="晚餐" category="生活" />
-        <Event time="19:00–21:00" name="人工智慧主線" category="主線課程" />
+        <Event time="19:00–21:00" name="人工智慧主線課程" category="主線課程" />
         <Event time="21:00" name="爐邊夜談" category="活動" />
       </>
     }
@@ -553,8 +740,8 @@ const DayFive: Page = () => (
     childrenA={
       <>
         <Event time="10:00" name="開源理念分享" category="其他" />
-        <Event time="11:00–13:00" name="社群博覽會" category="活動" />
-        <Event time="13:00–15:00" name="視界咖啡館" category="活動" />
+        <Event time="11:00–15:00" name="社群博覽會" category="活動" />
+        <Event time="11:00–15:00" name="視界咖啡館" category="活動" />
         <Event time="15:00–17:00" name="閉幕" category="總結" />
         <Event time="17:00" name="賦歸" category="總結" />
       </>
@@ -562,12 +749,51 @@ const DayFive: Page = () => (
   />
 );
 
+const PrepCourseTitle: Page = () => (
+  <EventDetailPage
+    category="啟程"
+    title="先導課程"
+    day="DAY 1"
+    time="10:00–12:00"
+    bullets={[
+      "電腦教室環境測試",
+      "登入常用帳號、簡介 Codex 等課程工具的使用方法",
+    ]}
+  />
+);
+
+const BroadCourseTitle: Page = () => (
+  <EventDetailPage
+    category="其他"
+    title="廣度課程"
+    day="DAY 1"
+    time="13:00–15:00"
+    bullets={["與往年廣度課程相同", "預計邀請的是展佑，會分享 HPC 相關的趣事"]}
+  />
+);
+
+const WebSystemIntroTitle: Page = () => (
+  <EventDetailPage
+    category="啟程"
+    title="Web 系統入門"
+    day="DAY 1"
+    time="19:00–21:00"
+    bullets={[
+      "為資安課程鋪路",
+      "拆解瀏覽器、伺服器與資料庫互動",
+      "剖析前端請求與後端處理流程",
+      "理解 HTTP, API, Cookie 與 Session",
+      "掌握常見網站功能的背後原理",
+    ]}
+  />
+);
+
 const Event2Title: Page = () => (
-  <EventTitlePage eventNum="營期間活動" title="點數系統" time="with Each" />
+  <EventTitlePage category="活動" title="點數系統" time="with Each" />
 );
 
 const Event5Title: Page = () => (
-  <EventTitlePage eventNum="營期間活動" title="爐邊夜談" time="with Harry" />
+  <EventTitlePage category="活動" title="爐邊夜談" time="with Harry" />
 );
 
 export const meta: SlideMeta = {
@@ -579,6 +805,10 @@ export const meta: SlideMeta = {
 export default [
   Cover,
   DayOneAndTwo,
+  PrepCourseTitle,
+  BroadCourseTitle,
+  WebSystemIntroTitle,
+  DayOneAndTwoCopy,
   DayThreeAndFour,
   DayFive,
   Event2Title,
