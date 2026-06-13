@@ -907,6 +907,14 @@ const Event5Title: Page = () => (
   <EventTitlePage category="活動" title="爐邊夜談" time="with Harry" />
 );
 
+const BitCityLegendEventTitle: Page = () => (
+  <EventTitlePage category="活動" title="破解位元城的都市傳說" time="with Each" />
+);
+
+const CheckpointActivityEventTitle: Page = () => (
+  <EventTitlePage category="活動" title="闖關活動" time="with 艾洛" />
+);
+
 export const meta: SlideMeta = {
   title: "SITCON Camp 2026 活動日程",
   theme: "sitcon-camp-2026",
@@ -929,4 +937,6 @@ export default [
   CommunityExpoAndWorldCafeBrief,
   Event2Title,
   Event5Title,
+  BitCityLegendEventTitle,
+  CheckpointActivityEventTitle,
 ] satisfies Page[];
