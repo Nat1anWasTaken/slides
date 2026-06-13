@@ -1,5 +1,6 @@
 import type { DesignSystem, Page, SlideMeta } from "@open-slide/core";
 import type { CSSProperties, ReactNode } from "react";
+import { useEffect, useState } from "react";
 
 export const notes: (string | undefined)[] = [
   undefined,
@@ -907,6 +908,144 @@ const Event5Title: Page = () => (
   <EventTitlePage category="活動" title="爐邊夜談" time="with Harry" />
 );
 
+const CurrentTimeClock = () => {
+  const [now, setNow] = useState(() => new Date());
+
+  useEffect(() => {
+    const interval = window.setInterval(() => setNow(new Date()), 1000);
+    return () => window.clearInterval(interval);
+  }, []);
+
+  const hours = now.getHours();
+  const minutes = now.getMinutes();
+  const seconds = now.getSeconds();
+  const hourAngle = (hours % 12) * 30 + minutes * 0.5;
+  const minuteAngle = minutes * 6 + seconds * 0.1;
+  const secondAngle = seconds * 6;
+
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        gap: 34,
+        fontVariantNumeric: "tabular-nums",
+      }}
+    >
+      <div
+        style={{
+          position: "relative",
+          width: 560,
+          height: 560,
+          border: `24px solid ${blue}`,
+          borderRadius: "50%",
+          background: white,
+          boxShadow: `24px 24px 0 ${orange}`,
+        }}
+      >
+        <div
+          style={{
+            position: "absolute",
+            left: "50%",
+            top: "50%",
+            width: 16,
+            height: 146,
+            marginLeft: -8,
+            marginTop: -146,
+            background: "var(--osd-text)",
+            transformOrigin: "50% 100%",
+            transform: `rotate(${hourAngle}deg)`,
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            left: "50%",
+            top: "50%",
+            width: 12,
+            height: 206,
+            marginLeft: -6,
+            marginTop: -206,
+            background: "var(--osd-text)",
+            transformOrigin: "50% 100%",
+            transform: `rotate(${minuteAngle}deg)`,
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            left: "50%",
+            top: "50%",
+            width: 6,
+            height: 227,
+            marginLeft: -3,
+            marginTop: -227,
+            background: scheduleOrange,
+            transformOrigin: "50% 100%",
+            transform: `rotate(${secondAngle}deg)`,
+          }}
+        />
+        <div
+          style={{
+            position: "absolute",
+            left: "50%",
+            top: "50%",
+            width: 40,
+            height: 40,
+            marginLeft: -20,
+            marginTop: -20,
+            borderRadius: "50%",
+            background: scheduleOrange,
+          }}
+        />
+      </div>
+      <div
+        style={{
+          fontSize: 72,
+          fontWeight: 900,
+          lineHeight: 1,
+          letterSpacing: "0.02em",
+        }}
+      >
+        {String(hours).padStart(2, "0")}:{String(minutes).padStart(2, "0")}
+      </div>
+    </div>
+  );
+};
+
+const OpenNetworking: Page = () => (
+  <SlideLayout>
+    <div
+      style={{
+        height: "100%",
+        padding: "0 104px",
+        display: "grid",
+        gridTemplateColumns: "1fr 660px",
+        alignItems: "center",
+        gap: 110,
+        boxSizing: "border-box",
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "flex-start",
+        }}
+      >
+        <CampText variant="title">自由交流</CampText>
+        <div style={{ marginTop: 48 }}>
+          <CampText variant="role" background={orange}>
+            結束時間 13:30
+          </CampText>
+        </div>
+      </div>
+      <CurrentTimeClock />
+    </div>
+  </SlideLayout>
+);
+
 const BitCityLegendEventTitle: Page = () => (
   <EventTitlePage category="活動" title="破解位元城的都市傳說" time="with Each" />
 );
@@ -937,6 +1076,7 @@ export default [
   CommunityExpoAndWorldCafeBrief,
   Event2Title,
   Event5Title,
+  OpenNetworking,
   BitCityLegendEventTitle,
   CheckpointActivityEventTitle,
 ] satisfies Page[];
